@@ -22,6 +22,14 @@ details[data-versao][open] summary:after{content:'−'}
 details[data-versao] p{margin:14px 30px 4px 122px}
 @media(prefers-reduced-motion:no-preference){details[open] p{animation:abrir .25s ease-out}@keyframes abrir{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:none}}}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}details[data-versao] summary{grid-template-columns:80px 1fr 18px;font-size:15px;gap:7px}details[data-versao] summary span{font-size:13px}details[data-versao] p{margin:12px 10px 0 0}}
+
+#apoie{display:grid;grid-template-columns:minmax(0,1fr) minmax(225px,30%);gap:7%;align-items:center}
+#apoie img{max-width:285px;margin:auto;box-shadow:5px 5px var(--ink)}
+#apoie p{max-width:56ch;margin:14px 0}
+#apoie input{width:100%;min-width:0;background:white;border:1px solid #948979;padding:12px;font:15px Consolas,monospace;margin:6px 0 15px}
+#apoie label{display:block;font-weight:bold}#retorno{display:block;margin-top:12px;font-size:15px}
+.pix-link{margin-left:auto}.pix-link:hover{text-decoration:underline}
+@media(max-width:850px){#apoie{grid-template-columns:minmax(0,1fr);gap:22px}#apoie img{max-width:245px}footer{flex-wrap:wrap}.pix-link{margin:0}}
 </style>
 <nav id="topo"><a href="#topo"><b class="seal">天</b> TENGAI BR</a><a href="#galeria">Galeria</a><a href="#diario">Diário</a><a href="#patch">Patch ↓</a></nav>
 <main><div><small class="tag">● Em desenvolvimento &nbsp; / &nbsp; Sega Saturn</small>
@@ -75,7 +83,25 @@ details[data-versao] p{margin:14px 30px 4px 122px}
 <details data-versao="1"><summary><span>Versão 1</span> Os primeiros comandos</summary><p>O trabalho nos menus começou pelo primeiro capítulo. Itens, Magias e Ataque ganharam nomes em português, junto com as instruções para escolher uma ação ou descartar um objeto.</p></details>
 <details><summary>Como traduzimos</summary><p>O texto japonês e o contexto da cena orientam cada escolha. Consultamos a tradução inglesa em caso de dúvida e mantemos os nomes adotados pelo projeto, como Raijin.</p></details></section>
 <div class="dark"><section id="patch"><h2><i>04</i>Patch em português</h2><small style="color:#ff9974">● Em preparação</small><p>O patch ainda não está disponível para download. Quando sair, você encontrará aqui as instruções para aplicar a tradução à sua cópia japonesa do jogo.</p></section></div>
-<footer>Tengai BR · Projeto de fãs<a href="#topo">Voltar ao topo ↑</a></footer>
+<section id="apoie">
+<div><h2><i>05</i>Apoie a tradução</h2>
+<p>Estou traduzindo Tengai Makyou para que mais fãs possam viver essa aventura em português. Se quiser apoiar o tempo dedicado à tradução e aos testes, você pode contribuir pelo Pix com o valor que preferir.</p>
+<p><strong>A tradução continuará gratuita para todos.</strong> Obrigado por acompanhar o projeto!</p>
+<p>Escaneie o QR Code ou cole o código no aplicativo do seu banco. Antes de confirmar, confira se o destinatário é <strong>Thiago Dorigon Roldão</strong>.</p>
+<label for="pix-code">Pix Copia e Cola</label>
+<input id="pix-code" readonly value="00020126580014br.gov.bcb.pix0136f2915987-82ca-4274-aeaa-8cf41dfd69565204000053039865802BR5921THIAGO DORIGON ROLDAO6006OSASCO62070503***63047E12" onclick="this.select()">
+<button type="button" class="cta" id="copiar-pix">Copiar código Pix</button>
+<span id="retorno" role="status"></span></div>
+<img src="pix.png" width="570" style="height:auto" alt="QR Code Pix para contribuição de valor livre a Thiago Dorigon Roldão">
+</section>
+<script>
+document.getElementById('copiar-pix').onclick=async()=>{
+ const code=document.getElementById('pix-code'),msg=document.getElementById('retorno');
+ try{await navigator.clipboard.writeText(code.value);msg.textContent='Código copiado. Cole no aplicativo do seu banco.'}
+ catch{code.focus();code.select();msg.textContent='Código selecionado. Use a opção Copiar do seu dispositivo.'}
+};
+</script>
+<footer>Tengai BR · Projeto de fãs<a class="pix-link" href="#apoie">Apoie via Pix</a><a href="#topo">Voltar ao topo ↑</a></footer>
 <dialog><div class="row"><button onclick="showSlide(i-1)" aria-label="Anterior">←</button><strong></strong><button onclick="showSlide(i+1)" aria-label="Próxima">→</button><button onclick="modal.close()" aria-label="Fechar">×</button></div><img alt=""></dialog>
 <script>
 const player=document.querySelector('.player');
