@@ -5,12 +5,12 @@
 @media(max-width:850px){main{grid-template-columns:1fr;gap:55px;padding:44px 0 60px}figure{width:95%;margin:auto}nav{gap:12px;font-size:13px}nav a:first-child{font-size:17px}nav a:nth-child(3){display:none}.grid{grid-template-columns:1fr 1fr}h1{font-size:15vw}figcaption,footer{font-size:10px;letter-spacing:.5px}h2{font-size:30px}section{padding:36px 0}}
 main>*,.grid button{min-width:0}h1{letter-spacing:-.055em;-webkit-text-stroke:1px}@media(max-width:850px){h1{font-size:14.5vw}figcaption button{padding:0 5px}} .screen{padding:10px}.screen img,.player img{image-rendering:auto}figure{max-width:458px;justify-self:center;width:94%}
 .watch{display:inline-block;margin:20px 0 0 22px;font-weight:bold;color:var(--red)}
-#video{display:grid;grid-template-columns:1fr 52%;align-items:center;gap:5%;border-bottom:1px solid #aaa394}
+#video{border-bottom:1px solid #aaa394}.videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}.videos h3{font:bold 24px Georgia;margin:22px 0 0}.videos p{margin:8px 0 12px}.videos article{scroll-margin-top:24px}.videos .channel{font-size:15px}
 .player{aspect-ratio:16/9;background:var(--ink);position:relative;display:grid;place-items:center;box-shadow:6px 6px var(--red)}
 .player img,.player iframe{position:absolute;width:100%;height:100%;object-fit:cover;border:0}
 .player span{position:relative;background:#c72f1d;color:white;padding:14px 26px;border-radius:12px;font-size:24px;line-height:1}
 .player:hover span{background:#f21b14}.channel{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:850px){#video{grid-template-columns:1fr;gap:30px}.watch{margin-left:14px;font-size:14px}}
+@media(max-width:850px){.videos{grid-template-columns:1fr;gap:32px}.watch{margin-left:14px;font-size:14px}}
 @media(max-width:410px){.watch{display:block;margin-left:0}}
 .grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}
 #diario{padding:14px 0}
@@ -57,7 +57,7 @@ meter::-moz-meter-bar{background:var(--red)}
 <main><div><small class="tag">● Em desenvolvimento &nbsp; / &nbsp; Sega Saturn</small>
 <h1>TENGAI<br><span>MAKYOU</span></h1><div class="subtitle">The Apocalypse IV</div>
 <p>Raijin fala português! Acompanhe a tradução de fãs para o português brasileiro, feita diretamente do japonês a partir dos discos originais de Saturn.</p>
-<a class="cta" href="#progresso">Ver progresso &nbsp; ↘</a><a class="watch" href="#video">▶ Ver abertura</a></div>
+<a class="cta" href="#progresso">Ver progresso &nbsp; ↘</a><a class="watch" href="#video">▶ Ver vídeos</a></div>
 <figure><div class="screen"><img src="arte.png" alt="Arte japonesa de The Apocalypse IV para Sega Saturn"></div></figure></main>
 <section id="progresso" data-base="26"><h2>Progresso da tradução</h2><small class="tag">Estimativa · Versão 26</small><div class="metrica"><div><strong>Geral · Texto catalogado</strong><b>4,6%</b></div><meter min="0" max="100" value="4.6" aria-label="Geral · Texto catalogado">4,6%</meter><p>9.694 de 212.485 caracteres japoneses com tradução registrada</p></div><div class="categorias"><div class="metrica"><div><strong>História e diálogos</strong><b>2,7%</b></div><meter min="0" max="100" value="2.7" aria-label="História e diálogos">2,7%</meter><p>3.896 de 145.362 caracteres nas áreas dos dois discos</p></div><div class="metrica"><div><strong>Combate</strong><b>46,2%</b></div><meter min="0" max="100" value="46.2" aria-label="Combate">46,2%</meter><p>3.342 de 7.241 caracteres do catálogo de batalha</p></div><div class="metrica"><div><strong>Sistemas e inventário</strong><b>19,8%</b></div><meter min="0" max="100" value="19.8" aria-label="Sistemas e inventário">19,8%</meter><p>2.416 de 12.173 caracteres em textos compartilhados</p></div><div class="metrica"><div><strong>Interface e minijogos</strong><b>0,1%</b></div><meter min="0" max="100" value="0.1" aria-label="Interface e minijogos">0,1%</meter><p>40 de 47.709 caracteres em módulos de interface e jogos extras</p></div><div class="metrica"><div><strong>Vídeos com legendas</strong><b>10,3%</b></div><meter min="0" max="100" value="10.3" aria-label="Vídeos com legendas">10,3%</meter><p>3 de 29 vídeos identificados</p></div><div class="metrica"><div><strong>Testes de voz · Disco 2</strong><b>7%</b></div><meter min="0" max="100" value="7" aria-label="Testes de voz · Disco 2">7%</meter><p>4 de 57 falas traduzidas com sincronização conferida</p></div></div><details><summary>Como calculamos o progresso?</summary><p>O geral mede o texto que já tem uma tradução registrada, inclusive em revisão. Contamos os caracteres japoneses de cada trecho uma vez, sem repetir cópias nos dois discos. Os quatro grupos de texto seguem a organização dos arquivos do jogo. Alguns menus aparecem em sistemas compartilhados.</p><p>O catálogo ainda pode incluir textos que o jogador não vê e deixar de fora falas e imagens com escrita. As estimativas podem mudar conforme identificamos novos trechos. Vídeos e testes de voz são acompanhados à parte e não entram no geral.</p></details></section>
 <div class="dark"><section id="galeria"><h2><i>01</i>Dentro do jogo</h2><div class="grid">
@@ -71,11 +71,13 @@ meter::-moz-meter-bar{background:var(--red)}
 <button><img src="loja.png" alt="Preços dos doces">Loja</button>
 <button><img src="bolsa.png" alt="Descrição do Bao Imura">Inventário</button>
 </div></section></div>
-<section id="video"><div><h2><i>02</i>Abertura traduzida</h2>
-<small class="tag">Bouken no Kazu Dake</small>
-<p>Assista à abertura com a letra em romaji e legendas em português brasileiro.</p>
-<a class="channel" href="https://www.youtube.com/watch?v=gGLJk4RSOqY" target="_blank" rel="noopener">Segatasan no YouTube ↗</a></div>
-<a class="player" href="https://www.youtube.com/watch?v=gGLJk4RSOqY" target="_blank" rel="noopener" aria-label="Reproduzir abertura traduzida"><img src="https://i.ytimg.com/vi/gGLJk4RSOqY/hqdefault.jpg" alt=""><span>▶</span></a></section>
+<section id="video"><h2><i>02</i>Vídeos da tradução</h2>
+<div class="videos">
+<article id="abertura"><a class="player" href="https://www.youtube.com/watch?v=gGLJk4RSOqY" target="_blank" rel="noopener" aria-label="Reproduzir abertura traduzida"><img src="https://i.ytimg.com/vi/gGLJk4RSOqY/hqdefault.jpg" alt=""><span>▶</span></a>
+<h3>Abertura traduzida</h3><p>Bouken no Kazu Dake com a letra em romaji e legendas em português brasileiro.</p><a class="channel" href="https://youtu.be/gGLJk4RSOqY" target="_blank" rel="noopener">Ver abertura no YouTube ↗</a></article>
+<article id="batalha"><a class="player" href="https://www.youtube.com/watch?v=Ng68nu3ZdgI" target="_blank" rel="noopener" aria-label="Reproduzir batalha em português"><img src="https://i.ytimg.com/vi/Ng68nu3ZdgI/hqdefault.jpg" alt=""><span>▶</span></a>
+<h3>Batalha em português</h3><p>Acompanhe uma luta e veja como os comandos e as mensagens aparecem durante o combate.</p><a class="channel" href="https://youtu.be/Ng68nu3ZdgI" target="_blank" rel="noopener">Ver batalha no YouTube ↗</a></article>
+</div></section>
 <section id="diario"><details id="historico"><summary><i>03</i> Ver histórico das versões</summary>
 <p class="intro">Do primeiro menu do Disco 1 aos testes de voz no Disco 2. Selecione uma versão para ler o que mudou.</p>
 <details data-versao="26"><summary><span>Versão 26</span> Um vulto na janela</summary><p><time datetime="2026-12-19">19/12/2026</time> · Traduzimos mais 23 falas a partir da cena do vulto na janela. Com as 34 do reencontro com Dave, o Disco 2 já tem 57 falas traduzidas. Em quatro trechos de teste, o áudio manteve a duração e o alinhamento do original japonês. As imagens mostram o teste de voz na Casa das Crianças. Ainda precisamos conferir as demais falas e as transições durante a história.</p></details>
@@ -132,19 +134,20 @@ document.querySelector('a[href="#diario"]').addEventListener('click',()=>histori
 function abrirDiario(){if(location.hash==='#diario')historico.open=true}
 window.addEventListener('hashchange',abrirDiario);
 abrirDiario();
-const player=document.querySelector('.player');
+for(const player of document.querySelectorAll('a.player')){
 if(location.protocol!=='file:')player.onclick=e=>{
  e.preventDefault();
  const frame=document.createElement('iframe');
- frame.title='Abertura traduzida — Segatasan';
+ frame.title=player.getAttribute('aria-label')+' — Segatasan';
  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
  frame.referrerPolicy='strict-origin-when-cross-origin';
- frame.src='https://www.youtube.com/embed/gGLJk4RSOqY?autoplay=1&playsinline=1';
+ frame.src='https://www.youtube.com/embed/'+new URL(player.href).searchParams.get('v')+'?autoplay=1&playsinline=1';
  const box=document.createElement('div');
  box.className='player';
  player.replaceWith(box);
  box.append(frame);
 };
+}
 const cards=[...document.querySelectorAll('.grid button')],modal=document.querySelector('dialog');let i=0;
 function showSlide(n){i=(n+cards.length)%cards.length;const card=cards[i],pic=card.querySelector('img');for(const el of document.querySelectorAll('dialog img')){el.src=pic.src;el.alt=pic.alt}
 modal.querySelector('strong').textContent=card.textContent;cards.forEach((c,j)=>c.classList.toggle('active',i===j))}
