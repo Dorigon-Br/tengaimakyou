@@ -13,7 +13,14 @@ main>*,.grid button{min-width:0}h1{letter-spacing:-.055em;-webkit-text-stroke:1p
 @media(max-width:850px){#video{grid-template-columns:1fr;gap:30px}.watch{margin-left:14px;font-size:14px}}
 @media(max-width:410px){.watch{display:block;margin-left:0}}
 .grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}
+#diario{padding:14px 0}
 #diario .intro{max-width:75ch}
+#historico{border:0}
+#historico>summary{display:flex;align-items:center;gap:14px;list-style:none;font:bold 22px Georgia}
+#historico>summary i{color:var(--red);font:bold 16px Consolas,monospace}
+#historico>summary:after{content:'+';margin-left:auto;color:var(--red);font:26px Arial}
+#historico[open]>summary:after{content:'−'}
+@media(max-width:540px){#historico>summary{font-size:18px;gap:9px}}
 details[data-versao] summary{display:grid;grid-template-columns:110px 1fr 24px;align-items:center;gap:12px;list-style:none}
 summary::-webkit-details-marker{display:none}
 details[data-versao] summary span{color:var(--red);font:bold 15px Consolas,monospace}
@@ -69,7 +76,7 @@ meter::-moz-meter-bar{background:var(--red)}
 <p>Assista à abertura com a letra em romaji e legendas em português brasileiro.</p>
 <a class="channel" href="https://www.youtube.com/watch?v=gGLJk4RSOqY" target="_blank" rel="noopener">Segatasan no YouTube ↗</a></div>
 <a class="player" href="https://www.youtube.com/watch?v=gGLJk4RSOqY" target="_blank" rel="noopener" aria-label="Reproduzir abertura traduzida"><img src="https://i.ytimg.com/vi/gGLJk4RSOqY/hqdefault.jpg" alt=""><span>▶</span></a></section>
-<section id="diario"><h2><i>03</i>Diário da tradução</h2>
+<section id="diario"><details id="historico"><summary><i>03</i> Ver histórico das versões</summary>
 <p class="intro">Do primeiro menu do Disco 1 aos testes de voz no Disco 2. Selecione uma versão para ler o que mudou.</p>
 <details data-versao="26"><summary><span>Versão 26</span> Um vulto na janela</summary><p><time datetime="2026-12-19">19/12/2026</time> · Traduzimos mais 23 falas a partir da cena do vulto na janela. Com as 34 do reencontro com Dave, o Disco 2 já tem 57 falas traduzidas. Em quatro trechos de teste, o áudio manteve a duração e o alinhamento do original japonês. As imagens mostram o teste de voz na Casa das Crianças. Ainda precisamos conferir as demais falas e as transições durante a história.</p></details>
 <details data-versao="25"><summary><span>Versão 25</span> O reencontro com Dave e o baú de Cura 50</summary><p><time datetime="2026-12-18">18/12/2026</time> · Traduzimos 34 mensagens do reencontro com Dave no Disco 1. Também testamos o que acontece ao abrir o baú de Cura 50. Com 98 unidades na bolsa, o grupo recebe a última. Com 99, aparece o aviso de bolsa cheia e o baú fica disponível para outra tentativa. A conferência das vozes ficou para a etapa seguinte.</p></details>
@@ -97,7 +104,7 @@ meter::-moz-meter-bar{background:var(--red)}
 <details data-versao="3"><summary><span>Versão 3</span> Do início até o parque</summary><p>O teste de inicialização chegou ao parque. O nome de Raijin ainda aparecia em japonês no painel do personagem, mesmo com o texto já traduzido.</p></details>
 <details data-versao="2"><summary><span>Versão 2</span> O nome de Raijin</summary><p>A grafia de Raijin chegou a mais uma parte do programa do jogo. Ainda era preciso conferir como o nome aparecia nas diferentes telas.</p></details>
 <details data-versao="1"><summary><span>Versão 1</span> Os primeiros comandos</summary><p>O trabalho nos menus começou pelo primeiro capítulo. Itens, Magias e Ataque ganharam nomes em português, junto com as instruções para escolher uma ação ou descartar um objeto.</p></details>
-<details><summary>Como traduzimos</summary><p>O texto japonês e o contexto da cena orientam cada escolha. Consultamos a tradução inglesa em caso de dúvida e mantemos os nomes adotados pelo projeto, como Raijin.</p></details></section>
+<details><summary>Como traduzimos</summary><p>O texto japonês e o contexto da cena orientam cada escolha. Consultamos a tradução inglesa em caso de dúvida e mantemos os nomes adotados pelo projeto, como Raijin.</p></details></details></section>
 <div class="dark"><section id="patch"><h2><i>04</i>Patch em português</h2><small style="color:#ff9974">● Em preparação</small><p>O patch ainda não está disponível para download. Quando sair, você encontrará aqui as instruções para aplicar a tradução à sua cópia japonesa do jogo.</p></section></div>
 <section id="apoie">
 <div><h2><i>05</i>Apoie a tradução</h2>
@@ -120,6 +127,11 @@ document.getElementById('copiar-pix').onclick=async()=>{
 <footer>Tengai BR · Projeto de fãs<a class="pix-link" href="#apoie">Apoie via Pix</a><a href="#topo">Voltar ao topo ↑</a></footer>
 <dialog><div class="row"><button onclick="showSlide(i-1)" aria-label="Anterior">←</button><strong></strong><button onclick="showSlide(i+1)" aria-label="Próxima">→</button><button onclick="modal.close()" aria-label="Fechar">×</button></div><img alt=""></dialog>
 <script>
+const historico=document.getElementById('historico');
+document.querySelector('a[href="#diario"]').addEventListener('click',()=>historico.open=true);
+function abrirDiario(){if(location.hash==='#diario')historico.open=true}
+window.addEventListener('hashchange',abrirDiario);
+abrirDiario();
 const player=document.querySelector('.player');
 if(location.protocol!=='file:')player.onclick=e=>{
  e.preventDefault();
