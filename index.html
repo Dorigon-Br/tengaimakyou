@@ -12,6 +12,16 @@ main>*,.grid button{min-width:0}h1{letter-spacing:-.055em;-webkit-text-stroke:1p
 .player:hover span{background:#f21b14}.channel{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:850px){#video{grid-template-columns:1fr;gap:30px}.watch{margin-left:14px;font-size:14px}}
 @media(max-width:410px){.watch{display:block;margin-left:0}}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}
+#diario .intro{max-width:75ch}
+details[data-versao] summary{display:grid;grid-template-columns:110px 1fr 24px;align-items:center;gap:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+details[data-versao] summary span{color:var(--red);font:bold 15px Consolas,monospace}
+details[data-versao] summary:after{content:'+';font:26px/1 Arial;color:var(--red)}
+details[data-versao][open] summary:after{content:'−'}
+details[data-versao] p{margin:14px 30px 4px 122px}
+@media(prefers-reduced-motion:no-preference){details[open] p{animation:abrir .25s ease-out}@keyframes abrir{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:none}}}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}details[data-versao] summary{grid-template-columns:80px 1fr 18px;font-size:15px;gap:7px}details[data-versao] summary span{font-size:13px}details[data-versao] p{margin:12px 10px 0 0}}
 </style>
 <nav id="topo"><a href="#topo"><b class="seal">天</b> TENGAI BR</a><a href="#galeria">Galeria</a><a href="#diario">Diário</a><a href="#patch">Patch ↓</a></nav>
 <main><div><small class="tag">● Em desenvolvimento &nbsp; / &nbsp; Sega Saturn</small>
@@ -20,6 +30,8 @@ main>*,.grid button{min-width:0}h1{letter-spacing:-.055em;-webkit-text-stroke:1p
 <a class="cta" href="#diario">Ver progresso &nbsp; ↘</a><a class="watch" href="#video">▶ Ver abertura</a></div>
 <figure><div class="screen"><img src="arte.png" alt="Arte japonesa de The Apocalypse IV para Sega Saturn"></div></figure></main>
 <div class="dark"><section id="galeria"><h2><i>01</i>Dentro do jogo</h2><div class="grid">
+<button><img src="v24-scar.png" alt="Fã de Scar Wolf conversa com Raijin na rua">Fã de Scar Wolf · v24</button>
+<button><img src="v24-casa.png" alt="Menino de verde conversa com Raijin">Casa das Crianças · v24</button>
 <button><img src="combate.png" alt="Cão Infernal atacando">Combate</button>
 <button><img src="vila.png" alt="Conversa na vila">Diálogos</button>
 <button><img src="loja.png" alt="Preços dos doces">Loja</button>
@@ -31,8 +43,31 @@ main>*,.grid button{min-width:0}h1{letter-spacing:-.055em;-webkit-text-stroke:1p
 <a class="channel" href="https://www.youtube.com/watch?v=gGLJk4RSOqY" target="_blank" rel="noopener">Segatasan no YouTube ↗</a></div>
 <a class="player" href="https://www.youtube.com/watch?v=gGLJk4RSOqY" target="_blank" rel="noopener" aria-label="Reproduzir abertura traduzida"><img src="https://i.ytimg.com/vi/gGLJk4RSOqY/hqdefault.jpg" alt=""><span>▶</span></a></section>
 <section id="diario"><h2><i>03</i>Diário da tradução</h2>
-<details open><summary>Disco 1 · Diálogos na vila</summary><p>“Chegou outro dia, né?” é uma das falas em teste. A revisão leva em conta o jeito de falar de cada personagem e o espaço disponível na caixa de texto.</p></details>
-<details><summary>Versão 22 · Compras e inventário</summary><p>Testamos compra, cancelamento, saldo insuficiente e revenda. Também conferimos o uso de itens em campo e em combate contra o Cão Infernal no Beetle Saturn.</p></details>
+<p class="intro">Do primeiro menu do Disco 1 às conversas na cidade. Selecione uma versão para ler o que mudou.</p>
+<details data-versao="24"><summary><span>Versão 24</span> Mais vozes na cidade</summary><p>Traduzimos 55 textos distintos que aparecem 333 vezes no Disco 1. No Beetle Saturn, acompanhamos as conversas com a fã de Scar Wolf e o menino de verde. Também carregamos uma partida na Casa das Crianças e saímos para a rua. Algumas mensagens com nomes e valores ainda precisam ser conferidas nos eventos reais.</p></details>
+<details data-versao="23"><summary><span>Versão 23</span> Quantidades e conversas</summary><p>O inventário ganhou espaço para quantidades de dois dígitos. Ajustamos as pausas e quebras de linha de cinco conversas e traduzimos a fala da fã de Scar Wolf. A revisão das páginas usou conversas de diagnóstico.</p></details>
+<details data-versao="22"><summary><span>Versão 22</span> Compras e inventário</summary><p>Testamos compra, cancelamento, saldo insuficiente e revenda. Também conferimos o uso de itens em campo e em combate contra o Cão Infernal no Beetle Saturn.</p></details>
+<details data-versao="21"><summary><span>Versão 21</span> Nomes que cabem na bolsa</summary><p>Revisamos 24 nomes e sete descrições de itens. A lista testada tinha espaço para dez caracteres por nome.</p></details>
+<details data-versao="20"><summary><span>Versão 20</span> Quatro novas descrições</summary><p>Conferimos no inventário o pirulito, o chocolate de Arisa e duas criações de Jenny. O teste verificou o texto exibido. Os efeitos dos itens ainda precisavam de confirmação em partida.</p></details>
+<details data-versao="19"><summary><span>Versão 19</span> Comida e recuperação</summary><p>A revisão incluiu os efeitos dos alimentos, a recuperação de HP e TP e as mensagens de cura. Nomes como “Gel. Menko” foram abreviados para caber na lista.</p></details>
+<details data-versao="18"><summary><span>Versão 18</span> Mensagens de batalha</summary><p>A tradução cobriu 243 mensagens do bloco principal de combate, 25 ações de convidados e o primeiro inimigo. Alguns efeitos raros foram conferidos por amostragem.</p></details>
+<details data-versao="17"><summary><span>Versão 17</span> Defesa e fuga</summary><p>Foram preparados cenários de combate para revisar as mensagens ao defender e ao tentar fugir, tanto quando a fuga funciona quanto quando falha.</p></details>
+<details data-versao="16"><summary><span>Versão 16</span> Efeitos em uma linha</summary><p>Sete nomes especiais ficaram em romaji. As descrições de efeitos foram ajustadas para até 26 caracteres. Os testes acompanharam o saldo na compra e na revenda, além da volta ao mapa após uma vitória.</p></details>
+<details data-versao="15"><summary><span>Versão 15</span> Os vendedores de doces</summary><p>Os vendedores da Akiyama Foods e da Imuraya passaram a oferecer gelatina e pãezinhos em português. As despedidas também foram traduzidas.</p></details>
+<details data-versao="14"><summary><span>Versão 14</span> Testes na cidade</summary><p>O projeto guardou um ponto de teste na cidade para esta versão. Os registros confirmam os comandos de compra e venda, mas não detalham uma nova alteração de texto em relação à v13.</p></details>
+<details data-versao="13"><summary><span>Versão 13</span> Compras e vendas</summary><p>As lojas ganharam perguntas como “O que comprar?” e “O que vender?”. Também entrou o aviso “Sem espaço.” para quando a bolsa está cheia.</p></details>
+<details data-versao="12"><summary><span>Versão 12</span> Inventário e salvamento</summary><p>A revisão abrangeu o inventário, o painel de atributos e a tela de salvar do próprio jogo. A fala do livro ficou mais direta, com “Raijin ouviu uma voz estranha”.</p></details>
+<details data-versao="11"><summary><span>Versão 11</span> A voz do livro</summary><p>Ao tocar o Livro da Verdade, Raijin ouve uma voz. A cena ganhou falas em português, incluindo o chamado “Abre teu coração e revela a verdade!”.</p></details>
+<details data-versao="10"><summary><span>Versão 10</span> Livro da Verdade</summary><p>Foi preparado um ponto de teste para examinar o Livro da Verdade. Os registros desta etapa também documentam a tela de atributos e os nomes dos personagens.</p></details>
+<details data-versao="9"><summary><span>Versão 9</span> Registro parcial</summary><p>O arquivo do projeto identifica a v9. Sem uma descrição das mudanças, não é possível separar o trabalho desta versão do que aparece na v10.</p></details>
+<details data-versao="8"><summary><span>Versão 8</span> Registro parcial</summary><p>A pasta da v8 foi preservada, mas não encontramos um relatório que identifique as mudanças desta etapa.</p></details>
+<details data-versao="7"><summary><span>Versão 7</span> Personagens e equipamentos</summary><p>A interface passou a incluir nomes como Ace, Bear e Seiya, além do comando “Remover” e de abreviações para os atributos.</p></details>
+<details data-versao="6"><summary><span>Versão 6</span> Mais espaço nas opções</summary><p>Encurtamos os rótulos das configurações para deixar espaço entre as palavras e a borda das janelas.</p></details>
+<details data-versao="5"><summary><span>Versão 5</span> Opções e atributos</summary><p>A revisão chegou às configurações e à ficha do personagem. Entre os termos conferidos estavam “Nível” e “Falta”.</p></details>
+<details data-versao="4"><summary><span>Versão 4</span> Raijin na tela</summary><p>A versão passou a mostrar o nome de Raijin como imagem. Na cidade, o teste confirmou tanto o nome quanto o menu de itens.</p></details>
+<details data-versao="3"><summary><span>Versão 3</span> Do início até o parque</summary><p>O teste de inicialização chegou ao parque. O nome de Raijin ainda aparecia em japonês no painel do personagem, mesmo com o texto já traduzido.</p></details>
+<details data-versao="2"><summary><span>Versão 2</span> O nome de Raijin</summary><p>A grafia de Raijin chegou a mais uma parte do programa do jogo. Ainda era preciso conferir como o nome aparecia nas diferentes telas.</p></details>
+<details data-versao="1"><summary><span>Versão 1</span> Os primeiros comandos</summary><p>O trabalho nos menus começou pelo primeiro capítulo. Itens, Magias e Ataque ganharam nomes em português, junto com as instruções para escolher uma ação ou descartar um objeto.</p></details>
 <details><summary>Como traduzimos</summary><p>O texto japonês e o contexto da cena orientam cada escolha. Consultamos a tradução inglesa em caso de dúvida e mantemos os nomes adotados pelo projeto, como Raijin.</p></details></section>
 <div class="dark"><section id="patch"><h2><i>04</i>Patch em português</h2><small style="color:#ff9974">● Em preparação</small><p>O patch ainda não está disponível para download. Quando sair, você encontrará aqui as instruções para aplicar a tradução à sua cópia japonesa do jogo.</p></section></div>
 <footer>Tengai BR · Projeto de fãs<a href="#topo">Voltar ao topo ↑</a></footer>
