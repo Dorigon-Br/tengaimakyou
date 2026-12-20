@@ -131,7 +131,37 @@ document.getElementById('copiar-pix').onclick=async()=>{
  catch{code.focus();code.select();msg.textContent='Código selecionado. Use a opção Copiar do seu dispositivo.'}
 };
 </script>
-<footer>Tengai BR · Projeto de fãs<a class="pix-link" href="#apoie">Apoie via Pix</a><a href="#topo">Voltar ao topo ↑</a></footer>
+<footer>Tengai BR · Projeto de fãs
+<div id="audiencia" title="Uma nova visita começa após 30 minutos de inatividade. Cada carregamento conta uma visualização." hidden><span id="visitas"></span> · <span id="visualizacoes"></span></div>
+<style>
+#audiencia{font: bold 14px/1.6 Consolas,monospace;color:var(--red);text-transform:none;letter-spacing:0}
+@media(max-width:900px){#audiencia{order:5;width:100%}}
+</style>
+<script>
+(async()=>{
+ if(location.hostname!=='dorigon-br.github.io'||location.pathname.replace(/index\.html$/,'')!=='/tengaimakyou/')return;
+ const endpoint='https://tengai-br-contador.thiago-roldao.workers.dev', key='tengai.ultimaAtividade', now=Date.now();
+ let route='/view';
+ try{
+   const last=Number(localStorage.getItem(key));
+   if(!last||now-last>=1800000||now<last)route='/visit';
+   localStorage.setItem(key,String(now));
+   let stamp=now;
+   function touch(){if(Date.now()-stamp>15000){stamp=Date.now();try{if(stamp-Number(localStorage.getItem(key))>=1800000)return;localStorage.setItem(key,String(stamp))}catch{}}}
+   for(const name of ['pointerdown','keydown','scroll'])addEventListener(name,touch,{passive:true});
+ }catch{}
+ try{
+   const res=await fetch(endpoint+route,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'});
+   if(!res.ok)return;
+   const {visits,views}=await res.json();
+   if(![visits,views].every(n=>Number.isSafeInteger(n)&&n>=0)||visits>views)return;
+   document.getElementById('visitas').textContent=visits.toLocaleString('pt-BR')+(visits===1?' visita':' visitas');
+   document.getElementById('visualizacoes').textContent=views.toLocaleString('pt-BR')+(views===1?' visualização':' visualizações');
+   document.getElementById('audiencia').hidden=false;
+ }catch{}
+})();
+</script>
+<a class="pix-link" href="#apoie">Apoie via Pix</a><a href="#topo">Voltar ao topo ↑</a></footer>
 <dialog><div class="row"><button onclick="showSlide(i-1)" aria-label="Anterior">←</button><strong></strong><button onclick="showSlide(i+1)" aria-label="Próxima">→</button><button onclick="modal.close()" aria-label="Fechar">×</button></div><img alt=""></dialog>
 <script>
 const historico=document.getElementById('historico');
